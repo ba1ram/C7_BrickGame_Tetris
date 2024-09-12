@@ -1,31 +1,17 @@
-CFLAG=-Werror -Wextra -Wall
-CSTD=-std=c11 -D_XOPEN_SOURCE=700
-
-OBJECT_FILE=game_state_init.o 
 
 
+create_tetris.a : 
+	@make -C ./source_code/ rebuild -s
 
-%.o : %.c
-	@gcc $(CFLAG) $(CSTD) -c $< -o $@
-
-tetris.a : $(OBJECT_FILE)
-	@ar rcs libtetris.a $(OBJECT_FILE)
-
-build : tetris.a
-	@rm -f *.o
-
-clean : 
-	@rm -f *.a *.o
-
-rebuild : clean build
+run_tests : 
+	@make -C ./source_code/ rebuild -s
+	@make -C ./tests/ rebuild -s
+	@./tests/tetris_tests
 
 
-
-
-
-
-
-
+clean_all :
+	@make -C ./source_code/ clean -s
+	@make -C ./tests/ clean -s
 
 
 
@@ -33,7 +19,6 @@ rebuild : clean build
 
 info :
 	@echo "Основные цели Makefile:"
-	@echo "\033[33m tetris.a \033[0m - собирает статическую библиотеку"
-	@echo "\033[33m build\033[0m - собирает статическую библиотеку и удаляет объектные файлы"
-	@echo "\033[33m clean \033[0m - удаляет статическую библиотеку и объектные файлы"
-	@echo "\033[33m rebuild\033[0m - выполняет clean, а за ним build"
+	@echo "\033[33m create_tetris.a \033[0m - Собирает/пересобирает статическую библиотеку ./source_code/"
+	@echo "\033[33m run_tests \033[0m - Пересобирает библиотеку, собирает тесты и запускает их"
+	@echo "\033[33m clean_all \033[0m - Очищает все каталоги от объектных файлов и т.д."

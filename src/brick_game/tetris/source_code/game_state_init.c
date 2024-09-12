@@ -3,12 +3,6 @@
 #include <stdio.h>
 
 
-#define WIDTH 10
-#define HEIGHT 20
-
-#define ON 1
-#define OFF 0
-
 int field_memory_allocate(int ***field){
     *field = (int**)malloc(HEIGHT * sizeof(int*));
 
@@ -26,19 +20,18 @@ int field_init(int ***field){
         }
     }
 
-
     return 0;
 }
 
 int game_state_init(){
-    field_init(&GameInfo.field);
-    field_init(&GameInfo.next);
+    field_init(get_field_ptr());
+    field_init(get_next_ptr());
 
-    GameInfo.score = 0;
-    GameInfo.high_score = 0;
-    GameInfo.level = 0;
-    GameInfo.speed = 0;
-    GameInfo.pause = OFF;
+    set_score(0);   
+    set_high_score(0);
+    set_level(0);
+    set_speed(0);
+    set_pause(OFF);
 
     return 0;
 }

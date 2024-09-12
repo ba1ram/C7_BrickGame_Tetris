@@ -1,13 +1,12 @@
 #include "tetris_test.h"
 
+#include <stdio.h> //////////  After clear
 
 START_TEST(test_1) 
 { 
-    game_state_init();
+  game_state_init();
 }
 END_TEST
-
-
 
 
 

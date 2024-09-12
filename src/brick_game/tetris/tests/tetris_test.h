@@ -2,7 +2,7 @@
 #define TETRIS_TEST
 
 #include <check.h>
-#include "../tetris.h"
+#include "../source_code/tetris.h"
 #include <stdlib.h>
 
 
