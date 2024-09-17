@@ -20,3 +20,14 @@ obj_file_clean :
 	@rm -f *.o
 
 rebuild : clean build obj_file_clean
+
+
+
+GCOVFLAG=-fprofile-arcs -ftest-coverage
+
+gcov_build : $(OBJECT_FILE)
+	@gcc $(OBJECT_FILE) -o tetris_tests $(GCOVFLAG) $(CLIBFLAG)
+
+gcov_rebuild : clean gcov_build
+
+

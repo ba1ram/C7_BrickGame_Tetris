@@ -11,18 +11,18 @@ OBJECT_FILE=game_state_init.o GameInfoData/game_info_data.o
 tetris.a : $(OBJECT_FILE)
 	@ar rcs libtetris.a $(OBJECT_FILE)
 
-build : tetris.a 
-	@make othe_file_clean -s
-	@rm -f *.o 
+build : tetris.a object_file_clean
 
-clean : othe_file_clean
+rebuild : 
+	@make lib_clean -s
+	@make build -s
+
+lib_clean : object_file_clean
 	@rm -f *.a
 
-othe_file_clean : 
-	@rm -rf *.o ./*.gcno
-	@rm -rf GameInfoData/*.o ./GameInfoData/*.gcno
-
-rebuild : clean build othe_file_clean
+object_file_clean : 
+	@rm -rf *.o 
+	@rm -rf GameInfoData/*.o 
 
 
 
@@ -40,11 +40,17 @@ gcov_build : $(GCOV_OBJECT_FILE)
 	@ar rcs libtetris.a $(GCOV_OBJECT_FILE)
 
 gcov_rebuild : 
-	@make clean -s
+	@make lib_clean -s
+	@make gcov_file_clean -s
 	@make gcov_build -s
-	@make othe_file_clean -s
+	@make object_file_clean -s
 	
+gcov_file_clean :
+	@rm -rf *.gcda *.gcno 
+	@rm -rf GameInfoData/*.gcda GameInfoData/*.gcno
 
+
+clean : lib_clean gcov_file_clean
 
 
 

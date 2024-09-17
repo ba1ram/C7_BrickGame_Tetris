@@ -8,6 +8,16 @@ START_TEST(test_1)
 }
 END_TEST
 
+START_TEST(test_2) 
+{ 
+  game_state_init();
+  ck_assert_int_eq(0, get_score());
+  ck_assert_int_eq(0, get_high_score());
+  ck_assert_int_eq(0, get_level());
+  ck_assert_int_eq(0, get_speed());
+  ck_assert_int_eq(0, get_pause());
+}
+END_TEST
 
 
 
@@ -16,6 +26,7 @@ Suite* game_state_init_suite(void) {
   TCase *tcase = tcase_create("\033[31m game_state_init \033[0m");
 
   tcase_add_test(tcase, test_1);
+  tcase_add_test(tcase, test_2);
 
   suite_add_tcase(suite, tcase);
 
