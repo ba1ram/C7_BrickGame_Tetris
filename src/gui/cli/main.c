@@ -25,14 +25,14 @@ void* run_backend(){
 void* run_frontend(){
     Interface field = NULL;
     create_interface(&field);
-    while(1){
+    //while(1){
         pthread_mutex_lock(&mutex);
-        display_data_on_interface(&field);
+        display_data_on_interface(&field, updateCurrentState());
         pthread_mutex_unlock(&mutex);
 
         print_field_test(field);
-        usleep(1000000);
-    }
+      //  usleep(1000000);
+    //}
     remove_interface(&field);
 
 }

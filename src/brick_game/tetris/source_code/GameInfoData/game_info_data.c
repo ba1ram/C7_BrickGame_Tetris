@@ -3,6 +3,9 @@
 
 static GameInfo_t GameInfo; 
 
+GameInfo_t updateCurrentState(){
+    return GameInfo;
+}
 
 int*** get_field_ptr(){
     return &GameInfo.field;

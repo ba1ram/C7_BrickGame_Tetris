@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
-#include "../../brick_game/tetris/source_code/tetris.h"
 
 static void char_to_str(char simbol, char* str){
     str[0] = simbol;
@@ -85,15 +84,15 @@ static void display_game_field(Interface field, int*** next_figure){
     }
 }
 
-int display_data_on_interface(Interface* field){
+int display_data_on_interface(Interface* field, GameInfo_t GameInfo){
     
-    display_level(*field, get_level());
-    display_record(*field, get_high_score());
-    display_score(*field, get_score());
-    display_pause(*field, get_pause());
+    display_level(*field, GameInfo.level);
+    display_record(*field, GameInfo.high_score);
+    display_score(*field, GameInfo.score);
+    display_pause(*field, GameInfo.pause);
 
-    display_next(*field, get_next_ptr());
-    display_game_field(*field, get_field_ptr());
+    display_next(*field, &GameInfo.next);
+    display_game_field(*field, &GameInfo.field);
     
 }
 
