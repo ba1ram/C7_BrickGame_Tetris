@@ -1,7 +1,7 @@
 CFLAG=-Werror -Wextra -Wall
 CSTD=-std=c11 -D_XOPEN_SOURCE=700
 
-OBJECT_FILE=game_state_init.o GameInfoData/game_info_data.o
+OBJECT_FILE=start_game_logic.o game_state_init.o game_state_remove.o GameInfoData/game_info_data.o
 
 
 
