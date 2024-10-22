@@ -1,8 +1,10 @@
 #CFLAG=-Werror -Wextra -Wall
 CSTD=-std=c11 -D_XOPEN_SOURCE=700
 
-OBJECT_FILE=main.o display_data_on_interface.o Initial_Field_Setup/create_interface.o Initial_Field_Setup/remove_interface.o
-BACK_PATH=../../brick_game/tetris/source_code/libtetris.a -I../../brick_game/tetris/source_code/
+OBJECT_FILE=main.o entered_key.o\
+	Draw_Interface/draw_interface.o Draw_Interface/outer_frame_draw.o Draw_Interface/inner_frame_draw.o \
+	Draw_Interface/frame_for_tetris_label_draw.o Draw_Interface/labels_draw.o Draw_Interface/display_game_data.o
+BACK_PATH=../../brick_game/tetris/source_code/libtetris.a -I../../brick_game/tetris/source_code/ -lncursesw
 
 
 %.o : %.c
@@ -13,7 +15,7 @@ build : $(OBJECT_FILE)
 	
 
 clean :
-	@rm -rf *.o Initial_Field_Setup/*.o
+	@rm -rf *.o Draw_Interface/*.o
 
 rebuild : 
 	@make clean -s

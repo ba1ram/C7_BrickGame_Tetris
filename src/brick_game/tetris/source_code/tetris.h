@@ -2,9 +2,6 @@
 #define TETRIS
 
 #include "GameInfoData/game_info_data.h"
-
-
-
 #include <stdbool.h>
 
 typedef enum {
@@ -15,13 +12,14 @@ typedef enum {
     Right,
     Up,
     Down,
-    Action
+    Action,
+    NONE
 } UserAction_t;
 
 
 
 void userInput(UserAction_t action, bool hold);
-GameInfo_t updateCurrentState();
+
 
 
 int start_game_logic();

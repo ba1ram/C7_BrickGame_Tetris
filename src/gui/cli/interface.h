@@ -3,19 +3,13 @@
 
 #include <pthread.h>
 #include "../../brick_game/tetris/source_code/tetris.h"
-
-
-#define I_WIDTH 40
-#define I_HEIGHT 24
+#include <ncurses.h>
+#include "Draw_Interface/draw_interface.h"
 
 #define Interface char***
 
+UserAction_t entered_key(bool* keyHold);
 
-
-
-int create_interface(Interface* field);
-int display_data_on_interface(Interface* field, GameInfo_t GameInfo);
-void remove_interface(Interface* field);
 
 
 #endif

@@ -9,34 +9,19 @@
 pthread_mutex_t mutex;
 
 
-void print_field_test(Interface field){
-    for(int i = 0; i < I_HEIGHT; i++){
-        for(int j = 0; j < I_WIDTH; j++){
-            printf("%s", field[i][j]);
-        }
-    }
-}
-
-
 void* run_backend(){
     start_game_logic();
 }   
 
 void* run_frontend(){
     Interface field = NULL;
-    create_interface(&field);
-    //while(1){
-        pthread_mutex_lock(&mutex);
-        display_data_on_interface(&field, updateCurrentState());
-        pthread_mutex_unlock(&mutex);
-
-        print_field_test(field);
-      //  usleep(1000000);
-    //}
-    remove_interface(&field);
-
+    bool keyHold = 0;
+    while(1){
+        draw_interface(updateCurrentState());
+        userInput(entered_key(&keyHold), keyHold);
+        napms(100);
+    }
 }
-
 
 
 int backend(pthread_t* backend_thread){
@@ -58,6 +43,18 @@ int frontend(pthread_t*  frontend_thread){
 
 
 int main(){
+    setlocale(LC_ALL, "");
+
+    initscr();
+    curs_set(0); // Скрываем курсор
+    noecho(); // Отключаем ввод символов в терминал
+    cbreak(); // Включаем мгновенное чтение с клавиатуры
+    keypad(stdscr, TRUE);
+    nodelay(stdscr, TRUE); // Ввод без блокировки
+
+
+
+
 
     pthread_t backend_thread, frontend_thread;
     pthread_mutex_init(&mutex, NULL);
@@ -68,7 +65,11 @@ int main(){
 
     pthread_join(backend_thread, NULL);
     pthread_join(frontend_thread, NULL);
+    endwin();
     game_state_remove();
 
     return 0;
 }
+
+
+// сделать отображение полей на итерфэйс и понять нахуя нам вообще многопоточность

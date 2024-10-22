@@ -19,6 +19,8 @@ typedef struct {
 } GameInfo_t;
 
 
+GameInfo_t updateCurrentState();
+
 int*** get_field_ptr();
 int*** get_next_ptr();
 int get_score();
