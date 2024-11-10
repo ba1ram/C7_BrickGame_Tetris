@@ -29,6 +29,8 @@ int get_level();
 int get_speed();
 int get_pause();
 
+void set_field(int ***newField);
+void set_next(int ***nextFigure);
 void set_score(int val);
 void set_high_score(int val);
 void set_level(int val);

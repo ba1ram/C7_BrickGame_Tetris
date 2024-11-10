@@ -4,7 +4,7 @@
 
 
 void draw_interface(GameInfo_t GameInfo){
-    clear();
+    //clear();
     start_color();
     
     outer_frame_draw();
@@ -15,6 +15,8 @@ void draw_interface(GameInfo_t GameInfo){
 
     display_game_data(GameInfo);
     move(I_HEIGHT + 1, 0);
+    
+
 
     refresh();
 }

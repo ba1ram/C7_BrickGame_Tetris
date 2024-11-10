@@ -29,7 +29,20 @@ int get_pause(){
     return GameInfo.pause;
 }
 
-
+void set_field(int ***newField){
+    for(int i = 0; i < HEIGHT; i++){
+        for(int j = 0; j < WIDTH; j++){
+            GameInfo.field[i][j] = (*newField)[i][j];
+        }
+    }
+}
+void set_next(int*** nextFigure){
+    for(int i = 0; i < 4; i++){
+        for(int j = 0; j < 4; j++){
+            GameInfo.next[i][j] = (*nextFigure)[i][j];
+        }
+    }
+}
 void set_score(int val){
     GameInfo.score = val;
 }

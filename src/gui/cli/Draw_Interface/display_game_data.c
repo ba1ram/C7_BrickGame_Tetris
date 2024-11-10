@@ -8,15 +8,19 @@ void display_field(int ***field){
     for(int i = 0; i < HEIGHT; i++){
         int  g = 0;
         for(int j = 0; j < WIDTH; j++){
-            if((*field)[i][j]){
+            if((*field)[i][j] == 2){
                 mvaddwstr(i + 2, g + j + 2, L"█");
                 g++;
                 mvaddwstr(i + 2, g + j + 2, L"█");
             }
-            else{
+            else if((*field)[i][j] == 1){
                 mvaddwstr(i + 2, g + j + 2, L"░");
                 g++;
                 mvaddwstr(i + 2, g + j + 2, L"░");
+            }else{
+                mvaddwstr(i + 2, g + j + 2, L" ");
+                g++;
+                mvaddwstr(i + 2, g + j + 2, L" ");
             }
         }
     }
@@ -28,14 +32,14 @@ static void display_next(int*** next_figure){
         int g = 0;
         for(int j = 0; j < 4; j++){
             if((*next_figure)[i][j]){
-                mvaddwstr(i + 14, g + j + 24, L"█");
+                mvaddwstr(i + 14, g + j + 24, L"░");
                 g++;
-                mvaddwstr(i + 14, g + j + 24, L"█");
+                mvaddwstr(i + 14, g + j + 24, L"░");
             }
             else{
-                mvaddwstr(i + 14, g + j + 24, L"░");
+                mvaddwstr(i + 14, g + j + 24, L" ");
                 g++;
-                mvaddwstr(i + 14, g + j + 24, L"░");
+                mvaddwstr(i + 14, g + j + 24, L" ");
             }
         }
     }

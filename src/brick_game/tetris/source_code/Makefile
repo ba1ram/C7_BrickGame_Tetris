@@ -2,7 +2,7 @@
 CSTD=-std=c11 -D_XOPEN_SOURCE=700
 
 OBJECT_FILE=start_game_logic.o game_state_init.o game_state_remove.o GameInfoData/game_info_data.o \
-	user_input.o
+	user_input.o GameLogic/spawn.o GameLogic/start.o GameLogic/moving.o
 
 
 
@@ -23,7 +23,8 @@ lib_clean : object_file_clean
 
 object_file_clean : 
 	@rm -rf *.o 
-	@rm -rf GameInfoData/*.o 
+	@rm -rf GameInfoData/*.o
+	@rm -rf GameLogic/*.o 
 
 
 

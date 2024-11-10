@@ -1,32 +1,33 @@
 #include "tetris.h"
+#include <time.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <ncurses.h>
+
 
 void userInput(UserAction_t action, bool hold){
+    int startFlag = start(action);
+    if (!get_pause()){
+        if(startFlag) spawn();
+        moving(action, hold);
 
-    // switch (action){
-    //     case Start : 
 
-    //         break;
-    //     case Pause : 
-            
-    //         break;
-    //     case Terminate:
-            
-    //         break;
-    //     case Left:
-            
-    //         break;
-    //     case Right:
-            
-    //         break;
-    //     case Up:
-            
-    //         break;
-    //     case Down:
-            
-    //         break;
-    //     case Action:
-            
-    //         break;
-    // }
+
+
+
+
+
+
+    }
+
 
 }
+
+
+
+
+
+
+
+
+
