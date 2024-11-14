@@ -26,7 +26,7 @@ typedef enum {
 void userInput(UserAction_t action, bool hold);
 int start(UserAction_t action);
 void spawn();
-void moving(UserAction_t action, bool hold);
+int moving(UserAction_t action, bool hold);
 
 int start_game_logic();
 int game_state_init();

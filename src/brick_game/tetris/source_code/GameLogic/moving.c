@@ -69,7 +69,31 @@ void shifting(int ***field){
 }
 
 
-void moving(UserAction_t action, bool hold){
+
+void form_a_field(int*** field){
+    for(int i = 0; i < HEIGHT; i++){
+        for(int j = 0; j < WIDTH; j++){
+            if((*field)[i][j] == 1){
+                (*field)[i][j] = 2;
+            }
+        }
+    }
+}
+int touched(){
+    int*** field = get_field_ptr();
+    for(int i = 0; i < HEIGHT; i++){
+        for(int j = 0; j < WIDTH; j++){
+            if((*field)[i][j] == 1 && (i == HEIGHT - 1 || (*field)[i + 1][j] == 2)){
+                form_a_field(field);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+
+int moving(UserAction_t action, bool hold){
     int*** field = get_field_ptr();
     switch (action){
         case (Left):{
@@ -84,9 +108,14 @@ void moving(UserAction_t action, bool hold){
         }
     }
 
+    if(touched()) return 1;
+
     time(&current_time);
     if (difftime(current_time, last_time) >= interval){
         shifting(field);
         last_time = current_time;
     }
+
+    
+    return 0;
 }

@@ -9,6 +9,7 @@ void userInput(UserAction_t action, bool hold){
     int startFlag = start(action);
     if (!get_pause()){
         if(startFlag) spawn();
+
         moving(action, hold);
 
 
