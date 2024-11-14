@@ -27,6 +27,7 @@ void userInput(UserAction_t action, bool hold);
 int start(UserAction_t action);
 void spawn();
 int moving(UserAction_t action, bool hold);
+int attaching();
 
 int start_game_logic();
 int game_state_init();

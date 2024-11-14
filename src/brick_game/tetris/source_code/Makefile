@@ -2,7 +2,7 @@
 CSTD=-std=c11 -D_XOPEN_SOURCE=700
 
 OBJECT_FILE=start_game_logic.o game_state_init.o game_state_remove.o GameInfoData/game_info_data.o \
-	user_input.o GameLogic/spawn.o GameLogic/start.o GameLogic/moving.o
+	user_input.o GameLogic/spawn.o GameLogic/start.o GameLogic/moving.o GameLogic/attaching.o
 
 
 

@@ -4,13 +4,17 @@
 #include <stdio.h>
 #include <ncurses.h>
 
+static int spawnFlag = 0;
+
 
 void userInput(UserAction_t action, bool hold){
+    
     int startFlag = start(action);
     if (!get_pause()){
-        if(startFlag) spawn();
+        if(startFlag || spawnFlag == 1) spawn();
+        spawnFlag = 0;
 
-        moving(action, hold);
+        if(moving(action, hold)) spawnFlag = !attaching();
 
 
 
