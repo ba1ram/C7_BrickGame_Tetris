@@ -4,15 +4,22 @@
 #include <stdio.h>
 #include <ncurses.h>
 
-int interval = 1;
-time_t last_time;
-time_t current_time;
+double interval = 0.01; // Интервал для текущей скорости
+double minInterval = 0.001; // Минимальное время между движениями
+double maxInterval = 0.01;  // Максимальное время между движениями
 
+clock_t last_time;
+clock_t current_time;
+
+void update_interval(int speed) {
+    // Рассчитываем интервал в зависимости от скорости
+    interval = maxInterval - (get_speed() - 1.0) * (maxInterval - minInterval) / 9.0;
+}
 
 int check_right_edge(int ***field){
     for(int i = 0; i < HEIGHT; i++){
         for(int j = 0; j < WIDTH; j++){
-            if((*field)[i][j] == 1 && j == 9){
+            if((*field)[i][j] == 1 && (j == 9 || (*field)[i][j + 1] == 2)){
                 return 0;
             }
         }
@@ -23,7 +30,7 @@ int check_right_edge(int ***field){
 int check_left_edge(int ***field){
     for(int i = 0; i < HEIGHT; i++){
         for(int j = 0; j < WIDTH; j++){
-            if((*field)[i][j] == 1 && j == 0){
+            if((*field)[i][j] == 1 && (j == 0 || (*field)[i][j - 1] == 2)){
                 return 0;
             }
         }
@@ -70,6 +77,75 @@ void shifting(int ***field){
 
 
 
+
+
+
+
+
+
+
+void rotation(int ***field) {
+    int minRow = HEIGHT, maxRow = -1;
+    int minCol = WIDTH, maxCol = -1;
+
+    // Найти границы текущей фигуры
+    for (int i = 0; i < HEIGHT; i++) {
+        for (int j = 0; j < WIDTH; j++) {
+            if ((*field)[i][j] == 1) {
+                if (i < minRow) minRow = i;
+                if (i > maxRow) maxRow = i;
+                if (j < minCol) minCol = j;
+                if (j > maxCol) maxCol = j;
+            }
+        }
+    }
+
+    // Вычисляем центр вращения
+    int centerRow = (minRow + maxRow) / 2;
+    int centerCol = (minCol + maxCol) / 2;
+
+    // Создать временное поле для проверки вращения
+    int tempField[HEIGHT][WIDTH] = {0};
+    int canRotate = 1;
+
+    for (int i = 0; i < HEIGHT; i++) {
+        for (int j = 0; j < WIDTH; j++) {
+            if ((*field)[i][j] == 1) {
+                int newRow = centerRow + (j - centerCol);
+                int newCol = centerCol - (i - centerRow);
+
+                // Проверка границ и препятствий
+                if (newRow < 0 || newRow >= HEIGHT || newCol < 0 || newCol >= WIDTH || (*field)[newRow][newCol] == 2) {
+                    canRotate = 0;
+                } else {
+                    tempField[newRow][newCol] = 1;
+                }
+            }
+        }
+    }
+
+    // Если вращение возможно, применяем его
+    if (canRotate) {
+        // Удаляем старую фигуру с поля
+        for (int i = 0; i < HEIGHT; i++) {
+            for (int j = 0; j < WIDTH; j++) {
+                if ((*field)[i][j] == 1) {
+                    (*field)[i][j] = 0;
+                }
+            }
+        }
+
+        // Применяем временное поле
+        for (int i = 0; i < HEIGHT; i++) {
+            for (int j = 0; j < WIDTH; j++) {
+                if (tempField[i][j] == 1) {
+                    (*field)[i][j] = 1;
+                }
+            }
+        }
+    }
+}
+
 int touched(){
     int*** field = get_field_ptr();
     for(int i = 0; i < HEIGHT; i++){
@@ -96,14 +172,24 @@ int moving(UserAction_t action, bool hold){
                 rightShift(field);
             break;
         }
+        case (Down):{
+            shifting(field);
+            break;
+        }
+        case (Action):{
+            rotation(field);
+            break;
+        }
     }
 
     if(touched()) return 1;
 
-    time(&current_time);
-    if (difftime(current_time, last_time) >= interval){
+    current_time = clock(); // Получаем текущее время
+    double elapsed_time = ((double)(current_time - last_time)) / CLOCKS_PER_SEC; // Рассчитываем прошедшее время
+
+    if (elapsed_time >= interval) {
         shifting(field);
-        last_time = current_time;
+        last_time = current_time; // Обновляем время последнего шага
     }
 
     

@@ -53,9 +53,23 @@ void display_game_data(GameInfo_t GameInfo){
     display_field(&GameInfo.field);
     display_next(&GameInfo.next);
 
+    
+    mvprintw(5, 25, "%c", ' ');
+    mvprintw(5, 26, "%c", ' ');
+    mvprintw(5, 27, "%c", ' ');
+    mvprintw(5, 28, "%c", ' ');
     mvprintw(5, 24, "%d", GameInfo.level);
+    mvprintw(8, 25, "%c", ' ');
+    mvprintw(8, 26, "%c", ' ');
+    mvprintw(8, 27, "%c", ' ');
+    mvprintw(8, 28, "%c", ' ');
     mvprintw(8, 24, "%d", GameInfo.high_score);
-    mvprintw(11, 24, "%d", GameInfo.level);
+    mvprintw(11, 25, "%c", ' ');
+    mvprintw(11, 26, "%c", ' ');
+    mvprintw(11, 27, "%c", ' ');
+    mvprintw(11, 28, "%c", ' ');
+    mvprintw(11, 24, "%d", GameInfo.score);
+
     if(GameInfo.pause){
         mvprintw(20, 25, "%c", 'P');
         mvprintw(20, 27, "%c", 'A');

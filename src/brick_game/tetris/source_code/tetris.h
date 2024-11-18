@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include <time.h>
 
-extern int interval;
+extern double interval;
 extern time_t last_time;
 extern time_t current_time;
 
@@ -32,7 +32,8 @@ int attaching();
 int start_game_logic();
 int game_state_init();
 void game_state_remove();
-
+void high_score_save();
+void update_interval(int speed);
 
 
 #endif

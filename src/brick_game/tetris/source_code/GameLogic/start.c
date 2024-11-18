@@ -8,10 +8,12 @@ int start(UserAction_t action){
     int runGame_F = 0;
     
     if(action == Start){
+        game_state_remove();
         game_state_init();
         set_pause(0);
 
-        time(&last_time);
+        last_time = clock();
+        update_interval(get_speed());
 
         
         runGame_F = 1;

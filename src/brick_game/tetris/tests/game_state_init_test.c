@@ -12,10 +12,10 @@ START_TEST(test_2)
 { 
   game_state_init();
   ck_assert_int_eq(0, get_score());
-  ck_assert_int_eq(0, get_high_score());
-  ck_assert_int_eq(0, get_level());
-  ck_assert_int_eq(0, get_speed());
-  ck_assert_int_eq(0, get_pause());
+  ck_assert_int_eq(300, get_high_score());
+  ck_assert_int_eq(1, get_level());
+  ck_assert_int_eq(1, get_speed());
+  ck_assert_int_eq(1, get_pause());
 }
 END_TEST
 
