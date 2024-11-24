@@ -29,7 +29,6 @@ void spawn();
 int moving(UserAction_t action, bool hold);
 int attaching();
 
-int start_game_logic();
 int game_state_init();
 void game_state_remove();
 void high_score_save();
