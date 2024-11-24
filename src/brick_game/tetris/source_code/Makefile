@@ -49,7 +49,7 @@ gcov_rebuild :
 	
 gcov_file_clean :
 	@rm -rf *.gcda *.gcno 
-	@rm -rf GameInfoData/*.gcda GameInfoData/*.gcno
+	@rm -rf GameInfoData/*.gcda GameInfoData/*.gcno GameLogic/*.gcda GameLogic/*.gcno
 
 
 clean : lib_clean gcov_file_clean
